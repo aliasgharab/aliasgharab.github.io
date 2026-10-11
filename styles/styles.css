@@ -157,7 +157,9 @@ ul.v-slides {
 }
 
 .link-btn {
-    padding: 2px 5px;
+    /* padding sized so the tap target is close to the ~44px touch-target
+       guideline on phones, not just comfortable for a mouse cursor */
+    padding: 7px 10px;
     margin: 2px;
     color: var(--text);
     background: none;
@@ -186,8 +188,8 @@ ul.v-slides {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     font-size: 16px;
 }
@@ -377,4 +379,32 @@ ul.v-slides {
 
 body.dark-mode .github-chart {
     filter: invert(1);
+}
+
+/* ===== Small phones (iPhone SE, smaller Android widths, ~375px and below) =====
+   The fluid/flex layout already scales without breakpoints, but headline text
+   and the project/experience icons are sized for larger screens by default —
+   trimmed here so nothing crowds a narrow viewport. */
+@media (max-width: 420px) {
+    #main {
+        padding: 0 16px;
+    }
+
+    #intro-name {
+        font-size: 28px;
+    }
+
+    .header {
+        font-size: 20px;
+    }
+
+    .project-img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .experience-img {
+        width: 26px;
+        height: 26px;
+    }
 }
