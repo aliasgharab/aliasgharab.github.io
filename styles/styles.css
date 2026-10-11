@@ -255,14 +255,6 @@ ul.v-slides {
     font-size: 14px;
 }
 
-.experience-duration {
-    margin: 0;
-    font-size: 15px;
-    color: var(--muted);
-    white-space: nowrap;
-    flex: 0 0 auto;
-}
-
 /* ===== Skills marquee ===== */
 #skills {
     margin: 16px auto 0;
