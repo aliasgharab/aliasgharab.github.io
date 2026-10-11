@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ali Asghar Bundookwalla — Software Engineer specializing in backend and embedded systems.">
+
+    <title>Ali Asghar Bundookwalla | Software Engineer</title>
+
+    <link rel="icon" href="images/profile/1.jpg" type="image/jpeg">
+
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Varela&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fixed top-right theme toggle, icon-only; label text is for screen readers -->
+    <button id="darkModeToggle" class="link-btn" aria-label="Switch to dark mode" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <div id="main">
+        <section id="intro">
+            <p id="intro-name">Ali Asghar Bundookwalla</p>
+            <p id="intro-location">Vaughan, ON</p>
+
+            <!-- Rotating role tagline, looped by the slide-up keyframe in styles.css -->
+            <div class="roles">
+                <ul class="v-slides">
+                    <li class="v-slide">Software Engineer</li>
+                    <li class="v-slide">Embedded Systems Engineer</li>
+                    <li class="v-slide">Backend Engineer</li>
+                    <!-- Duplicate of the first item, so the loop restart lands on an identical frame (no visible snap) -->
+                    <li class="v-slide" aria-hidden="true">Software Engineer</li>
+                </ul>
+            </div>
+
+            <div id="intro-links">
+                <a href="https://github.com/aliasgharab" target="_blank" class="link-btn"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/ali-asghar-bundookwalla/" target="_blank" class="link-btn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:aliasgharab53@gmail.com" class="link-btn"><i class="fa-solid fa-envelope"></i></a>
+                <a href="portfolio-resume/AliAsghar_Bundookwalla_Resume.pdf" target="_blank" class="link-btn" id="resume-link">Resume</a>
+            </div>
+        </section>
+
+        <section id="education">
+            <p class="header">Education</p>
+
+            <div class="experience-section">
+                <img class="experience-img" src="images/education/carleton-logo.png" alt="image of Carleton University logo">
+                <div class="experience-text">
+                    <p class="experience-role">Computer Systems Engineering <br> <span class="experience-org">Carleton University</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="current-gig">
+            <p class="header">Present Role</p>
+
+            <div class="experience-section">
+                <img class="experience-img" src="images/experience/gastops-logo.png" alt="image of Gastops logo">
+                <div class="experience-text">
+                    <p class="experience-role">Embedded Software Intern <br> <a class="experience-link" href="https://www.gastops.com/" target="_blank">Gastops</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <p class="header">Skills</p>
+            <div class="skills-track-wrapper">
+                <div class="skills-track">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">C/C++</span>
+                    <span class="skill-tag">Assembly</span>
+                    <span class="skill-tag">MATLAB</span>
+                    <span class="skill-tag">Arduino</span>
+                    <span class="skill-tag">ESP32</span>
+                    <span class="skill-tag">TI MSP432</span>
+                    <span class="skill-tag">Keil IDE</span>
+                    <span class="skill-tag">Logisim</span>
+                    <span class="skill-tag">Multisim</span>
+                    <span class="skill-tag">KiCad</span>
+                    <span class="skill-tag">Linux</span>
+                    <!-- Duplicate of the list above, so the marquee loop is seamless -->
+                    <span class="skill-tag" aria-hidden="true">Python</span>
+                    <span class="skill-tag" aria-hidden="true">C/C++</span>
+                    <span class="skill-tag" aria-hidden="true">Assembly</span>
+                    <span class="skill-tag" aria-hidden="true">MATLAB</span>
+                    <span class="skill-tag" aria-hidden="true">Arduino</span>
+                    <span class="skill-tag" aria-hidden="true">ESP32</span>
+                    <span class="skill-tag" aria-hidden="true">TI MSP432</span>
+                    <span class="skill-tag" aria-hidden="true">Keil IDE</span>
+                    <span class="skill-tag" aria-hidden="true">Logisim</span>
+                    <span class="skill-tag" aria-hidden="true">Multisim</span>
+                    <span class="skill-tag" aria-hidden="true">KiCad</span>
+                    <span class="skill-tag" aria-hidden="true">Linux</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <p class="header">Projects</p>
+
+            <!-- These three repos aren't public yet, so the links fall back to the
+                 GitHub profile for now — swap each href for the real repo URL once pushed. -->
+            <a class="project-container" href="https://github.com/aliasgharab" target="_blank">
+                <div class="project-info">
+                    <h3 class="project-title">Kernel Simulator</h3>
+                    <span class="project-github"><i class="fa-brands fa-github"></i> GitHub</span>
+                </div>
+                <img class="project-img" src="images/projects/kernel-simulator.png" alt="icon for the Kernel Simulator project">
+            </a>
+
+            <a class="project-container" href="https://github.com/aliasgharab" target="_blank">
+                <div class="project-info">
+                    <h3 class="project-title">16-bit Microprocessor</h3>
+                    <span class="project-github"><i class="fa-brands fa-github"></i> GitHub</span>
+                </div>
+                <img class="project-img" src="images/projects/microprocessor.png" alt="icon for the 16-bit Microprocessor project">
+            </a>
+
+            <a class="project-container" href="https://github.com/aliasgharab" target="_blank">
+                <div class="project-info">
+                    <h3 class="project-title">Facebook Shell</h3>
+                    <span class="project-github"><i class="fa-brands fa-github"></i> GitHub</span>
+                </div>
+                <img class="project-img" src="images/projects/facebook-shell.png" alt="icon for the Facebook Shell project">
+            </a>
+        </section>
+
+        <section id="github-activity">
+            <a href="https://github.com/aliasgharab" target="_blank">
+                <img class="github-chart" src="https://ghchart.rshah.org/333333/aliasgharab" alt="Ali Asghar's GitHub contribution graph">
+            </a>
+        </section>
+    </div>
+    <div class="pulsating-circle"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

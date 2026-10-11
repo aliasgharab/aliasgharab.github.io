@@ -1,0 +1,380 @@
+/* ===== Theme variables (light default, dark overrides below) ===== */
+:root {
+    --bg: #f7f5f2;
+    --text: #000000;
+    --muted: #74706d;
+    --border: #8a8581;
+    --hover-bg: #ecebe6;
+    /* needs a much bigger gap from --bg than dark mode's does: the same small
+       RGB delta reads as an obvious glow on a dark background (proportionally
+       much brighter) but is nearly invisible lightening a light one. The blur
+       and low opacity already soften this a lot, so the base tone needs to
+       start out clearly dark to still read once all that's applied. */
+    --glow-color: #a39d93;
+}
+
+body.dark-mode {
+    --bg: #121212;
+    --text: #f1f1f1;
+    --muted: #a0a0a0;
+    --border: #4a4a4a;
+    --hover-bg: #1f1f1f;
+    --glow-color: #2a2a2a;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden; /* the decorative glow must never cause a horizontal scrollbar on small screens */
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Varela", sans-serif;
+    font-size: 19px;
+    margin: 0px auto;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Background effect =====
+   A static, slow-breathing glow instead of an expanding/fading pulse ring —
+   ambient, not attention-grabbing. Monochrome so it works with any accent. */
+.pulsating-circle {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: -1;
+    pointer-events: none;
+    animation: gentle-glow 10s ease-in-out infinite;
+}
+
+@keyframes gentle-glow {
+    0%, 100% {
+        opacity: 0.35;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ===== Main layout ===== */
+#main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 50px 0;
+    padding: 0 20px; /* breathing room on narrow phone screens */
+    opacity: 0; /* Start completely transparent */
+    animation: fadeIn 1.5s forwards;
+}
+
+#intro, #education, #current-gig, #skills, #projects, #github-activity {
+    width: 100%;
+    max-width: 500px;  /* This creates a centered column */
+    text-align: left;  /* This left-aligns the text inside */
+    margin: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Animation starts with opacity 0 */
+    }
+    to {
+        opacity: 1; /* Animation ends with opacity 1 (fully visible) */
+    }
+}
+
+/* ===== Intro ===== */
+#intro-name {
+    font-size: 33px;
+    font-weight: 500;
+    margin: 0;
+}
+
+#intro-location {
+    color: var(--muted);
+    margin: 4px 0 15px;
+    font-size: 21px;
+}
+
+.roles {
+    height: 28px;
+    overflow: hidden;
+    /* soften the hard clip at top/bottom so entering/exiting text fades instead of cutting off */
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+ul.v-slides {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.v-slide {
+    font-size: 18px;
+    line-height: 28px; /* extra room over the font size so descenders (g, p, y) don't get clipped by overflow:hidden */
+    font-style: oblique;
+    will-change: transform;
+    animation: slide-up 12s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* The list has 4 items: the 3 real roles plus a duplicate of the first one at
+   the end (aria-hidden, see index.html). Sliding through to that duplicate
+   before looping back to 0% means the loop restart lands on an identical-
+   looking frame, so the cycle has no visible snap. */
+@keyframes slide-up {
+    0%, 10% {
+        transform: translateY(0%);
+    }
+    25%, 35% {
+        transform: translateY(-100%);
+    }
+    50%, 60% {
+        transform: translateY(-200%);
+    }
+    75%, 85% {
+        transform: translateY(-300%);
+    }
+    100% {
+        transform: translateY(-300%);
+    }
+}
+
+/* ===== Nav / link buttons ===== */
+#intro-links {
+    margin: 15px 0;
+}
+
+.link-btn {
+    padding: 2px 5px;
+    margin: 2px;
+    color: var(--text);
+    background: none;
+    border: 0.5px solid var(--border);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+.link-btn:hover {
+    background: var(--hover-bg);
+    border-radius: 3px;
+}
+
+#resume-link {
+    text-decoration: none;
+}
+
+/* Fixed top-right theme toggle, sized to match the other icon buttons */
+#darkModeToggle {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 16px;
+}
+
+/* ===== Section headers ===== */
+.header {
+    font-size: 23px;
+}
+
+/* ===== Education / Current Gig (shared row styling with .experience-*) ===== */
+#education {
+    margin: 16px auto 0;
+}
+
+#current-gig {
+    margin: 8px auto 0;
+}
+
+.experience-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.experience-img {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    border-radius: 6px;
+    flex-shrink: 0;
+    /* Fixed light backdrop (not theme-linked): several logos are flat PNGs with
+       their own white background baked in, so a theme-colored chip would show
+       a mismatched seam in dark mode. A constant off-white chip, like the one
+       LinkedIn itself uses for company logos, keeps every logo legible in both
+       themes regardless of its own background. */
+    background: #f4f4f4;
+    border: 0.5px solid rgba(0, 0, 0, 0.1);
+    padding: 3px;
+    object-fit: contain;
+}
+
+.experience-text {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px 8px;
+}
+
+.experience-role {
+    margin: 0;
+    font-size: 15px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.experience-link, .experience-org {
+    text-decoration: none;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 14px;
+}
+
+.experience-duration {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+/* ===== Skills marquee ===== */
+#skills {
+    margin: 16px auto 0;
+}
+
+.skills-track-wrapper {
+    width: 100%;
+    overflow: hidden;
+    /* fade the edges so tags scroll in/out softly instead of clipping hard */
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.skills-track {
+    display: flex;
+    width: max-content;
+    gap: 10px;
+    animation: scroll-skills 45s linear infinite;
+}
+
+.skills-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-skills {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        /* track holds the skill list duplicated once, so -50% is exactly one full loop */
+        transform: translateX(-50%);
+    }
+}
+
+.skill-tag {
+    font-size: 14px;
+    padding: 4px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ===== Projects ===== */
+#projects {
+    margin: 16px auto 0;
+}
+
+.project-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.project-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.project-github {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.project-img {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 4px;
+    /* generated placeholder icons have a fixed light background baked in, same
+       reasoning as the experience logo chips — kept consistent in both themes */
+    background: #f4f4f4;
+    border: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ===== GitHub activity ===== */
+#github-activity {
+    margin: 16px auto 0;
+    overflow: hidden; /* clips the enlarged chart's slight bleed instead of causing a scrollbar */
+}
+
+#github-activity a {
+    display: block;
+}
+
+.github-chart {
+    display: block;
+    /* Full year, not cropped to a custom range — that's the standard,
+       recognizable GitHub contribution-graph format most portfolios use. */
+    width: 115%;
+    margin-left: -7.5%;
+    height: auto;
+    /* the chart SVG is pure greyscale (#EEEEEE/#767676/#292929), so a flat
+       invert flips it straight into dark-mode-appropriate greys with no color cast */
+    transition: filter 0.3s ease;
+}
+
+body.dark-mode .github-chart {
+    filter: invert(1);
+}
