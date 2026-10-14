@@ -78,7 +78,7 @@ body {
     animation: fadeIn 1.5s forwards;
 }
 
-#intro, #education, #current-gig, #skills, #projects, #github-activity {
+#intro, #education, #current-gig, #skills, #projects, #github-activity, #all-projects-section {
     width: 100%;
     max-width: 500px;  /* This creates a centered column */
     text-align: left;  /* This left-aligns the text inside */
@@ -272,7 +272,7 @@ ul.v-slides {
     display: flex;
     width: max-content;
     gap: 10px;
-    animation: scroll-skills 45s linear infinite;
+    animation: scroll-skills 60s linear infinite; /* scaled with tag count to keep the scroll speed steady */
 }
 
 .skills-track:hover {
@@ -299,12 +299,58 @@ ul.v-slides {
     flex-shrink: 0;
 }
 
+/* Tags that link to a filtered projects view (marquee + project cards + filter menu) */
+a.skill-tag, button.skill-tag {
+    text-decoration: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
+    color: var(--text);
+    background: var(--hover-bg);
+}
+
+.skill-tag.active {
+    border-color: var(--text);
+}
+
+.skill-tag-small {
+    font-size: 12px;
+    padding: 2px 9px;
+}
+
 /* ===== Projects ===== */
 #projects {
     margin: 16px auto 0;
 }
 
+.section-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.see-all {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.see-all i {
+    font-size: 11px;
+    margin-left: 2px;
+}
+
+.see-all:hover {
+    color: var(--text);
+}
+
 .project-container {
+    position: relative; /* anchor for the stretched title link */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -335,6 +381,32 @@ ul.v-slides {
     color: var(--muted);
 }
 
+.project-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Stretch the title link over the whole card so the entire card is clickable,
+   while the skill tags (raised above it) stay independently clickable */
+.project-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+}
+
+.project-container:hover {
+    background: var(--hover-bg);
+}
+
+.project-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+}
+
 .project-img {
     width: 70px;
     height: 70px;
@@ -345,6 +417,66 @@ ul.v-slides {
        reasoning as the experience logo chips — kept consistent in both themes */
     background: #f4f4f4;
     border: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Projects page ===== */
+#all-projects-section {
+    margin: 16px auto 0;
+}
+
+.back-link {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link i {
+    font-size: 11px;
+    margin-right: 2px;
+}
+
+.back-link:hover {
+    color: var(--text);
+}
+
+.filter-btn {
+    color: var(--muted);
+    background: none;
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-btn i {
+    font-size: 11px;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    color: var(--text);
+    background: var(--hover-bg);
+}
+
+#filter-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+#filter-menu[hidden], #projects-empty[hidden] {
+    display: none;
+}
+
+#projects-empty {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+#projects-empty a {
+    color: var(--text);
 }
 
 /* ===== GitHub activity ===== */

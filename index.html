@@ -95,6 +95,9 @@
                     <span class="skill-tag">Multisim</span>
                     <span class="skill-tag">KiCad</span>
                     <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">Operating Systems</span>
+                    <span class="skill-tag">Computer Architecture</span>
+                    <span class="skill-tag">Unit Testing</span>
                     <!-- Duplicate of the list above, so the marquee loop is seamless -->
                     <span class="skill-tag" aria-hidden="true">Python</span>
                     <span class="skill-tag" aria-hidden="true">C/C++</span>
@@ -108,38 +111,21 @@
                     <span class="skill-tag" aria-hidden="true">Multisim</span>
                     <span class="skill-tag" aria-hidden="true">KiCad</span>
                     <span class="skill-tag" aria-hidden="true">Linux</span>
+                    <span class="skill-tag" aria-hidden="true">Operating Systems</span>
+                    <span class="skill-tag" aria-hidden="true">Computer Architecture</span>
+                    <span class="skill-tag" aria-hidden="true">Unit Testing</span>
                 </div>
             </div>
         </section>
 
         <section id="projects">
-            <p class="header">Projects</p>
+            <div class="section-header-row">
+                <p class="header">Projects</p>
+                <a class="see-all" href="projects.html">See all <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
 
-            <!-- These three repos aren't public yet, so the links fall back to the
-                 GitHub profile for now — swap each href for the real repo URL once pushed. -->
-            <a class="project-container" href="https://github.com/aliasgharab" target="_blank">
-                <div class="project-info">
-                    <h3 class="project-title">Kernel Simulator</h3>
-                    <span class="project-github"><i class="fa-brands fa-github"></i> GitHub</span>
-                </div>
-                <img class="project-img" src="images/projects/kernel-simulator.png" alt="icon for the Kernel Simulator project">
-            </a>
-
-            <a class="project-container" href="https://github.com/aliasgharab" target="_blank">
-                <div class="project-info">
-                    <h3 class="project-title">16-bit Microprocessor</h3>
-                    <span class="project-github"><i class="fa-brands fa-github"></i> GitHub</span>
-                </div>
-                <img class="project-img" src="images/projects/microprocessor.png" alt="icon for the 16-bit Microprocessor project">
-            </a>
-
-            <a class="project-container" href="https://github.com/aliasgharab" target="_blank">
-                <div class="project-info">
-                    <h3 class="project-title">Facebook Shell</h3>
-                    <span class="project-github"><i class="fa-brands fa-github"></i> GitHub</span>
-                </div>
-                <img class="project-img" src="images/projects/facebook-shell.png" alt="icon for the Facebook Shell project">
-            </a>
+            <!-- Cards are rendered from projects-data.js (shared with projects.html) -->
+            <div id="project-list"></div>
         </section>
 
         <section id="github-activity">
@@ -150,6 +136,7 @@
     </div>
     <div class="pulsating-circle"></div>
 
+    <script src="projects-data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

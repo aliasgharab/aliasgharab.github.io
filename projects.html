@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by Ali Asghar Bundookwalla — Software Engineer specializing in backend and embedded systems.">
+
+    <title>Projects | Ali Asghar Bundookwalla</title>
+
+    <link rel="icon" href="images/branding/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/branding/favicon-180.png">
+
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Varela&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="darkModeToggle" class="link-btn" aria-label="Switch to dark mode" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <div id="main">
+        <section id="all-projects-section">
+            <a class="back-link" href="index.html"><i class="fa-solid fa-chevron-left"></i> Back</a>
+
+            <div class="section-header-row">
+                <p class="header">Projects</p>
+                <button id="filter-toggle" class="filter-btn" aria-expanded="false" aria-controls="filter-menu">
+                    <i class="fa-solid fa-filter"></i> <span id="filter-label">Filter</span>
+                </button>
+            </div>
+
+            <div id="filter-menu" hidden></div>
+
+            <!-- Cards are rendered from projects-data.js -->
+            <div id="all-projects"></div>
+
+            <p id="projects-empty" hidden>No projects with that skill yet. <a href="projects.html" id="clear-filter">Show all</a></p>
+        </section>
+    </div>
+    <div class="pulsating-circle"></div>
+
+    <script src="projects-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
