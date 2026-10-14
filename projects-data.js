@@ -35,25 +35,26 @@ function skillFilterUrl(skill) {
 // Builds one project card. The title link is "stretched" over the whole card
 // via CSS, so the card stays fully clickable while the skill tags inside it
 // remain their own separate links (nested <a> tags aren't valid HTML).
-function renderProjectCard(project) {
+function renderProjectCard(project, headingLevel) {
     const card = document.createElement('article');
     card.className = 'project-container';
 
     const info = document.createElement('div');
     info.className = 'project-info';
 
-    const title = document.createElement('h3');
+    const title = document.createElement('h' + (headingLevel || 3)); // h3 under the homepage's h2, h2 under projects.html's h1
     title.className = 'project-title';
     const titleLink = document.createElement('a');
     titleLink.className = 'project-link';
     titleLink.href = project.url;
     titleLink.target = '_blank';
+    titleLink.rel = 'noopener';
     titleLink.textContent = project.title;
     title.appendChild(titleLink);
 
     const github = document.createElement('span');
     github.className = 'project-github';
-    github.innerHTML = '<i class="fa-brands fa-github"></i> GitHub';
+    github.innerHTML = '<i class="fa-brands fa-github" aria-hidden="true"></i> GitHub';
 
     const tags = document.createElement('div');
     tags.className = 'project-skills';
@@ -71,6 +72,10 @@ function renderProjectCard(project) {
     img.className = 'project-img';
     img.src = project.img;
     img.alt = 'icon for the ' + project.title + ' project';
+    img.width = 70;
+    img.height = 70;
+    img.loading = 'lazy';
+    img.decoding = 'async';
 
     card.append(info, img);
     return card;

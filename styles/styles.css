@@ -27,6 +27,11 @@ body.dark-mode {
     box-sizing: border-box;
 }
 
+html {
+    -webkit-text-size-adjust: 100%; /* stop iOS inflating text size in landscape */
+    text-size-adjust: 100%;
+}
+
 html, body {
     overflow-x: hidden; /* the decorative glow must never cause a horizontal scrollbar on small screens */
 }
@@ -34,7 +39,7 @@ html, body {
 body {
     background: var(--bg);
     color: var(--text);
-    font-family: "Varela", sans-serif;
+    font-family: "Inconsolata", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     font-size: 19px;
     margin: 0px auto;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -170,9 +175,11 @@ ul.v-slides {
     cursor: pointer;
 }
 
-.link-btn:hover {
-    background: var(--hover-bg);
-    border-radius: 3px;
+@media (hover: hover) {
+    .link-btn:hover {
+        background: var(--hover-bg);
+        border-radius: 3px;
+    }
 }
 
 #resume-link {
@@ -197,6 +204,8 @@ ul.v-slides {
 /* ===== Section headers ===== */
 .header {
     font-size: 23px;
+    font-weight: 500;
+    margin: 23px 0;
 }
 
 /* ===== Education / Current Gig (shared row styling with .experience-*) ===== */
@@ -275,8 +284,10 @@ ul.v-slides {
     animation: scroll-skills 60s linear infinite; /* scaled with tag count to keep the scroll speed steady */
 }
 
-.skills-track:hover {
-    animation-play-state: paused;
+@media (hover: hover) {
+    .skills-track:hover {
+        animation-play-state: paused;
+    }
 }
 
 @keyframes scroll-skills {
@@ -308,9 +319,16 @@ a.skill-tag, button.skill-tag {
     transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
+.skill-tag.active {
     color: var(--text);
     background: var(--hover-bg);
+}
+
+@media (hover: hover) {
+    a.skill-tag:hover, button.skill-tag:hover {
+        color: var(--text);
+        background: var(--hover-bg);
+    }
 }
 
 .skill-tag.active {
@@ -318,8 +336,11 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
 }
 
 .skill-tag-small {
-    font-size: 12px;
-    padding: 2px 9px;
+    font-size: 13px;
+    padding: 2px 10px;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
 }
 
 /* ===== Projects ===== */
@@ -336,8 +357,9 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
 
 .see-all {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
     text-decoration: none;
+    padding: 6px 0 6px 8px; /* bigger tap target without shifting the text */
 }
 
 .see-all i {
@@ -345,8 +367,10 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
     margin-left: 2px;
 }
 
-.see-all:hover {
-    color: var(--text);
+@media (hover: hover) {
+    .see-all:hover {
+        color: var(--text);
+    }
 }
 
 .project-container {
@@ -372,7 +396,7 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
 
 .project-title {
     margin: 0;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 500;
 }
 
@@ -395,8 +419,10 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
     border-radius: 6px;
 }
 
-.project-container:hover {
-    background: var(--hover-bg);
+@media (hover: hover) {
+    .project-container:hover {
+        background: var(--hover-bg);
+    }
 }
 
 .project-skills {
@@ -425,9 +451,11 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
 }
 
 .back-link {
+    display: inline-block;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
     text-decoration: none;
+    padding: 6px 8px 6px 0; /* bigger tap target without shifting the text */
 }
 
 .back-link i {
@@ -435,11 +463,14 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
     margin-right: 2px;
 }
 
-.back-link:hover {
-    color: var(--text);
+@media (hover: hover) {
+    .back-link:hover {
+        color: var(--text);
+    }
 }
 
 .filter-btn {
+    min-height: 32px;
     color: var(--muted);
     background: none;
     border: 0.5px solid var(--border);
@@ -454,9 +485,16 @@ a.skill-tag:hover, button.skill-tag:hover, .skill-tag.active {
     font-size: 11px;
 }
 
-.filter-btn:hover, .filter-btn.active {
+.filter-btn.active {
     color: var(--text);
     background: var(--hover-bg);
+}
+
+@media (hover: hover) {
+    .filter-btn:hover {
+        color: var(--text);
+        background: var(--hover-bg);
+    }
 }
 
 #filter-menu {
@@ -512,6 +550,7 @@ body.dark-mode .github-chart {
 @media (max-width: 420px) {
     #main {
         padding: 0 16px;
+        margin-top: 76px; /* start below the fixed theme toggle so the name can't run under it */
     }
 
     #intro-name {

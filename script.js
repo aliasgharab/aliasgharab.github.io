@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             allProjects.replaceChildren();
             shown.forEach(function(project) {
-                const card = renderProjectCard(project);
+                const card = renderProjectCard(project, 2);
                 // Clicking a tag on this page filters in place instead of reloading
                 card.querySelectorAll('.skill-tag').forEach(function(tag) {
                     tag.addEventListener('click', function(e) {
@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             emptyState.hidden = shown.length > 0;
+            document.title = (skill ? skill + ' Projects' : 'Projects') + ' | Ali Asghar Bundookwalla';
             filterLabel.textContent = skill || 'Filter';
             filterBtn.classList.toggle('active', !!skill);
             filterMenu.querySelectorAll('.skill-tag').forEach(function(opt) {

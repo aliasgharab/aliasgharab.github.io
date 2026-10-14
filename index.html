@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ali Asghar Bundookwalla — Software Engineer specializing in backend and embedded systems.">
+    <meta name="description" content="Ali Asghar Bundookwalla is a Computer Systems Engineering student at Carleton University building embedded systems and backend software in C/C++ and Python.">
+    <meta name="author" content="Ali Asghar Bundookwalla">
+    <link rel="canonical" href="https://aliasgharab.github.io/">
+    <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 
     <!-- Social preview card (LinkedIn/Slack/iMessage link previews). Pointed at
          the eventual aliasgharab.github.io deployment — update if that domain changes. -->
@@ -11,8 +15,12 @@
     <meta property="og:description" content="Software Engineer specializing in backend and embedded systems.">
     <meta property="og:image" content="https://aliasgharab.github.io/images/branding/og-image.png">
     <meta property="og:url" content="https://aliasgharab.github.io/">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Ali Asghar Bundookwalla">
+    <meta property="og:image:alt" content="Ali Asghar Bundookwalla, Software Engineer">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ali Asghar Bundookwalla | Software Engineer">
+    <meta name="twitter:description" content="Software Engineer specializing in backend and embedded systems.">
     <meta name="twitter:image" content="https://aliasgharab.github.io/images/branding/og-image.png">
 
     <title>Ali Asghar Bundookwalla | Software Engineer</title>
@@ -20,13 +28,40 @@
     <link rel="icon" href="images/branding/favicon-32.png" type="image/png">
     <link rel="apple-touch-icon" href="images/branding/favicon-180.png">
 
+    <!-- Structured data so search engines can show a rich result for the name -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ali Asghar Bundookwalla",
+        "url": "https://aliasgharab.github.io/",
+        "image": "https://aliasgharab.github.io/images/branding/og-image.png",
+        "jobTitle": "Software Engineer",
+        "description": "Software Engineer specializing in backend and embedded systems.",
+        "email": "mailto:aliasgharab53@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Vaughan", "addressRegion": "ON", "addressCountry": "CA" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Carleton University" },
+        "worksFor": { "@type": "Organization", "name": "Gastops", "url": "https://www.gastops.com/" },
+        "knowsAbout": ["Embedded Systems", "Backend Development", "C/C++", "Python", "Assembly", "Operating Systems", "Computer Architecture"],
+        "sameAs": ["https://github.com/aliasgharab", "https://www.linkedin.com/in/ali-asghar-bundookwalla/"]
+    }
+    </script>
+
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Varela&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Apply the saved/system theme before first paint so dark-mode visitors
+         don't see a flash of the light theme (script.js handles the toggle) -->
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.body.classList.add('dark-mode');
+        } catch (e) {}
+    </script>
 
     <!-- Fixed top-right theme toggle, icon-only; label text is for screen readers -->
     <button id="darkModeToggle" class="link-btn" aria-label="Switch to dark mode" title="Toggle dark mode">
@@ -35,7 +70,7 @@
 
     <div id="main">
         <section id="intro">
-            <p id="intro-name">Ali Asghar Bundookwalla</p>
+            <h1 id="intro-name">Ali Asghar Bundookwalla</h1>
             <p id="intro-location">Vaughan, ON</p>
 
             <!-- Rotating role tagline, looped by the slide-up keyframe in styles.css -->
@@ -50,18 +85,18 @@
             </div>
 
             <div id="intro-links">
-                <a href="https://github.com/aliasgharab" target="_blank" class="link-btn"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/ali-asghar-bundookwalla/" target="_blank" class="link-btn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="mailto:aliasgharab53@gmail.com" class="link-btn"><i class="fa-solid fa-envelope"></i></a>
-                <a href="portfolio-resume/AliAsghar_Bundookwalla_Resume.pdf" target="_blank" class="link-btn" id="resume-link">Resume</a>
+                <a href="https://github.com/aliasgharab" target="_blank" rel="noopener" class="link-btn" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/ali-asghar-bundookwalla/" target="_blank" rel="noopener" class="link-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:aliasgharab53@gmail.com" class="link-btn" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                <a href="portfolio-resume/AliAsghar_Bundookwalla_Resume.pdf" target="_blank" rel="noopener" class="link-btn" id="resume-link">Resume</a>
             </div>
         </section>
 
         <section id="education">
-            <p class="header">Education</p>
+            <h2 class="header">Education</h2>
 
             <div class="experience-section">
-                <img class="experience-img" src="images/education/carleton-logo.png" alt="image of Carleton University logo">
+                <img class="experience-img" src="images/education/carleton-logo.png" alt="Carleton University logo" width="30" height="30">
                 <div class="experience-text">
                     <p class="experience-role">Computer Systems Engineering <br> <span class="experience-org">Carleton University</span></p>
                 </div>
@@ -69,18 +104,18 @@
         </section>
 
         <section id="current-gig">
-            <p class="header">Present Role</p>
+            <h2 class="header">Present Role</h2>
 
             <div class="experience-section">
-                <img class="experience-img" src="images/experience/gastops-logo.png" alt="image of Gastops logo">
+                <img class="experience-img" src="images/experience/gastops-logo.png" alt="Gastops logo" width="30" height="30">
                 <div class="experience-text">
-                    <p class="experience-role">Embedded Software Intern <br> <a class="experience-link" href="https://www.gastops.com/" target="_blank">Gastops</a></p>
+                    <p class="experience-role">Embedded Software Intern <br> <a class="experience-link" href="https://www.gastops.com/" target="_blank" rel="noopener">Gastops</a></p>
                 </div>
             </div>
         </section>
 
         <section id="skills">
-            <p class="header">Skills</p>
+            <h2 class="header">Skills</h2>
             <div class="skills-track-wrapper">
                 <div class="skills-track">
                     <span class="skill-tag">Python</span>
@@ -120,8 +155,8 @@
 
         <section id="projects">
             <div class="section-header-row">
-                <p class="header">Projects</p>
-                <a class="see-all" href="projects.html">See all <i class="fa-solid fa-chevron-right"></i></a>
+                <h2 class="header">Projects</h2>
+                <a class="see-all" href="projects.html">See all <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
             </div>
 
             <!-- Cards are rendered from projects-data.js (shared with projects.html) -->
@@ -129,8 +164,8 @@
         </section>
 
         <section id="github-activity">
-            <a href="https://github.com/aliasgharab" target="_blank">
-                <img class="github-chart" src="https://ghchart.rshah.org/333333/aliasgharab" alt="Ali Asghar's GitHub contribution graph">
+            <a href="https://github.com/aliasgharab" target="_blank" rel="noopener">
+                <img class="github-chart" src="https://ghchart.rshah.org/333333/aliasgharab" alt="Ali Asghar's GitHub contribution graph" width="663" height="104" loading="lazy" decoding="async">
             </a>
         </section>
     </div>
