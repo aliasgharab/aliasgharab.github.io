@@ -395,6 +395,11 @@ a.skill-tag, button.skill-tag {
     font-weight: 500;
 }
 
+.project-desc {
+    margin: 0;
+    font-size: 14px;
+}
+
 .project-github {
     font-size: 13px;
     color: var(--muted);
@@ -415,7 +420,7 @@ a.skill-tag, button.skill-tag {
 }
 
 @media (hover: hover) {
-    .project-container:hover {
+    .project-container:not(.no-link):hover {
         background: var(--hover-bg);
     }
 }

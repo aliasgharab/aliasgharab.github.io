@@ -3,24 +3,43 @@
 // Skill names should match the spelling in the homepage skills marquee so the
 // marquee tags link to a filtered view; tags not in the marquee still work as
 // filters in the Projects section.
-// These three repos aren't public yet, so the links fall back to the
-// GitHub profile for now — swap each url for the real repo URL once pushed.
+// These repos aren't public yet, so the links fall back to the GitHub
+// profile for now — swap each url for the real repo URL once pushed.
+// Projects without a url (no repo yet) show their status instead of a
+// GitHub link, and the card isn't clickable.
 const PROJECTS = [
+    {
+        title: 'ESP32 Flight Controller',
+        status: 'In progress',
+        desc: 'Quadcopter flight controller built from scratch.',
+        img: 'images/projects/flight-controller.png',
+        skills: ['C/C++', 'ESP32', 'FreeRTOS', 'PID'],
+    },
+    {
+        title: 'Reaction Time Tester',
+        status: 'In progress',
+        desc: 'LED ring reaction game with joystick and LCD.',
+        img: 'images/projects/reaction-tester.png',
+        skills: ['C/C++', 'ESP32', 'FreeRTOS'],
+    },
     {
         title: 'Kernel Simulator',
         url: 'https://github.com/aliasgharab',
+        desc: 'Simulates interrupts and context switching.',
         img: 'images/projects/kernel-simulator.png',
         skills: ['C/C++', 'Linux', 'Operating Systems'],
     },
     {
         title: '16-bit Microprocessor',
         url: 'https://github.com/aliasgharab',
+        desc: '16-bit CPU designed in Logisim.',
         img: 'images/projects/microprocessor.png',
         skills: ['Assembly', 'Logisim', 'Computer Architecture'],
     },
     {
         title: 'Facebook Shell',
         url: 'https://github.com/aliasgharab',
+        desc: 'Command-line shell with unit tests.',
         img: 'images/projects/facebook-shell.png',
         skills: ['C/C++', 'Unit Testing'],
     },
@@ -42,17 +61,30 @@ function renderProjectCard(project, headingLevel) {
 
     const title = document.createElement('h' + (headingLevel || 3)); // h3 under each section's h2
     title.className = 'project-title';
-    const titleLink = document.createElement('a');
-    titleLink.className = 'project-link';
-    titleLink.href = project.url;
-    titleLink.target = '_blank';
-    titleLink.rel = 'noopener';
-    titleLink.textContent = project.title;
-    title.appendChild(titleLink);
+    if (project.url) {
+        const titleLink = document.createElement('a');
+        titleLink.className = 'project-link';
+        titleLink.href = project.url;
+        titleLink.target = '_blank';
+        titleLink.rel = 'noopener';
+        titleLink.textContent = project.title;
+        title.appendChild(titleLink);
+    } else {
+        title.textContent = project.title;
+        card.classList.add('no-link');
+    }
+
+    const desc = document.createElement('p');
+    desc.className = 'project-desc';
+    desc.textContent = project.desc;
 
     const github = document.createElement('span');
     github.className = 'project-github';
-    github.innerHTML = '<i class="fa-brands fa-github" aria-hidden="true"></i> GitHub';
+    if (project.url) {
+        github.innerHTML = '<i class="fa-brands fa-github" aria-hidden="true"></i> GitHub';
+    } else {
+        github.textContent = project.status;
+    }
 
     const tags = document.createElement('div');
     tags.className = 'project-skills';
@@ -64,7 +96,7 @@ function renderProjectCard(project, headingLevel) {
         tags.appendChild(tag);
     });
 
-    info.append(title, github, tags);
+    info.append(title, desc, github, tags);
 
     const img = document.createElement('img');
     img.className = 'project-img';
