@@ -224,6 +224,11 @@ ul.v-slides {
     margin: 8px auto 0;
 }
 
+/* Tighter than the default .header margin so each entry sits closer to its title */
+#education .header, #current-gig .header {
+    margin: 18px 0 12px;
+}
+
 .experience-section {
     display: flex;
     align-items: flex-start;
@@ -232,8 +237,8 @@ ul.v-slides {
 }
 
 .experience-img {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     margin: 0;
     border-radius: 6px;
     flex-shrink: 0;
@@ -259,7 +264,7 @@ ul.v-slides {
 
 .experience-role {
     margin: 0;
-    font-size: 15px;
+    font-size: 17px;
     flex: 1 1 auto;
     min-width: 0;
 }
@@ -268,7 +273,7 @@ ul.v-slides {
     text-decoration: none;
     color: var(--muted);
     font-style: italic;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 /* ===== Skills marquee ===== */
@@ -534,7 +539,7 @@ body.dark-mode .github-chart {
     }
 
     .experience-img {
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 30px;
     }
 }
