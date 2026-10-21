@@ -68,9 +68,10 @@ document.addEventListener('DOMContentLoaded', function() {
         tag.replaceWith(link);
     });
 
-    // Projects page: full list with skill filter
+    // All Projects section: full list with skill filter
     const allProjects = document.getElementById('all-projects');
     if (allProjects) {
+        const section = document.getElementById('all-projects-section');
         const filterBtn = document.getElementById('filter-toggle');
         const filterLabel = document.getElementById('filter-label');
         const filterMenu = document.getElementById('filter-menu');
@@ -88,20 +89,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
             allProjects.replaceChildren();
             shown.forEach(function(project) {
-                const card = renderProjectCard(project, 2);
-                // Clicking a tag on this page filters in place instead of reloading
+                const card = renderProjectCard(project);
                 card.querySelectorAll('.skill-tag').forEach(function(tag) {
-                    tag.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        setSkill(tag.textContent);
-                    });
                     if (tag.textContent === skill) tag.classList.add('active');
                 });
                 allProjects.appendChild(card);
             });
 
             emptyState.hidden = shown.length > 0;
-            document.title = (skill ? skill + ' Projects' : 'Projects') + ' | Ali Asghar Bundookwalla';
             filterLabel.textContent = skill || 'Filter';
             filterBtn.classList.toggle('active', !!skill);
             filterMenu.querySelectorAll('.skill-tag').forEach(function(opt) {
@@ -111,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function setSkill(skill) {
-            const url = skill ? skillFilterUrl(skill) : 'projects.html';
+            const url = skill ? skillFilterUrl(skill) : window.location.pathname + '#all-projects-section';
             history.pushState(null, '', url);
             filterMenu.hidden = true;
             filterBtn.setAttribute('aria-expanded', 'false');
@@ -143,6 +138,16 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('clear-filter').addEventListener('click', function(e) {
             e.preventDefault();
             setSkill(null);
+        });
+
+        // Any skill tag link (marquee, featured cards, full list) filters in
+        // place and glides down to the list instead of reloading the page
+        document.addEventListener('click', function(e) {
+            const tag = e.target.closest('a.skill-tag');
+            if (!tag) return;
+            e.preventDefault();
+            setSkill(tag.textContent.trim());
+            section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         });
 
         window.addEventListener('popstate', render);

@@ -1,8 +1,9 @@
-// Single source of truth for projects — rendered on both the homepage (first
-// FEATURED_COUNT entries) and projects.html (all, filterable by skill).
+// Single source of truth for projects — rendered twice on the homepage: the
+// first FEATURED_COUNT entries up top, and all of them in the filterable
+// "All Projects" section at the bottom.
 // Skill names should match the spelling in the homepage skills marquee so the
 // marquee tags link to a filtered view; tags not in the marquee still work as
-// filters on the projects page.
+// filters in the All Projects section.
 const FEATURED_COUNT = 3;
 
 // These three repos aren't public yet, so the links fall back to the
@@ -29,7 +30,7 @@ const PROJECTS = [
 ];
 
 function skillFilterUrl(skill) {
-    return 'projects.html?skill=' + encodeURIComponent(skill);
+    return '?skill=' + encodeURIComponent(skill) + '#all-projects-section';
 }
 
 // Builds one project card. The title link is "stretched" over the whole card
@@ -42,7 +43,7 @@ function renderProjectCard(project, headingLevel) {
     const info = document.createElement('div');
     info.className = 'project-info';
 
-    const title = document.createElement('h' + (headingLevel || 3)); // h3 under the homepage's h2, h2 under projects.html's h1
+    const title = document.createElement('h' + (headingLevel || 3)); // h3 under each section's h2
     title.className = 'project-title';
     const titleLink = document.createElement('a');
     titleLink.className = 'project-link';

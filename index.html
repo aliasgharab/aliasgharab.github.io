@@ -156,10 +156,10 @@
         <section id="projects">
             <div class="section-header-row">
                 <h2 class="header">Projects</h2>
-                <a class="see-all" href="projects.html">See all <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="see-all" href="#all-projects-section">See all <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
             </div>
 
-            <!-- Cards are rendered from projects-data.js (shared with projects.html) -->
+            <!-- Cards are rendered from projects-data.js (featured here, full list below) -->
             <div id="project-list"></div>
         </section>
 
@@ -167,6 +167,22 @@
             <a href="https://github.com/aliasgharab" target="_blank" rel="noopener">
                 <img class="github-chart" src="https://ghchart.rshah.org/333333/aliasgharab" alt="Ali Asghar's GitHub contribution graph" width="663" height="104" loading="lazy" decoding="async">
             </a>
+        </section>
+
+        <!-- "See all" and every skill tag scroll down to this full, filterable list -->
+        <section id="all-projects-section">
+            <div class="section-header-row">
+                <h2 class="header">All Projects</h2>
+                <button id="filter-toggle" class="filter-btn" aria-expanded="false" aria-controls="filter-menu">
+                    <i class="fa-solid fa-filter" aria-hidden="true"></i> <span id="filter-label">Filter</span>
+                </button>
+            </div>
+
+            <div id="filter-menu" hidden></div>
+
+            <div id="all-projects"></div>
+
+            <p id="projects-empty" hidden>No projects with that skill yet. <a href="#all-projects-section" id="clear-filter">Show all</a></p>
         </section>
     </div>
     <div class="pulsating-circle"></div>

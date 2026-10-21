@@ -30,6 +30,13 @@ body.dark-mode {
 html {
     -webkit-text-size-adjust: 100%; /* stop iOS inflating text size in landscape */
     text-size-adjust: 100%;
+    scroll-behavior: smooth; /* "See all" glides down to the All Projects section */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 html, body {
@@ -445,28 +452,10 @@ a.skill-tag, button.skill-tag {
     border: 0.5px solid rgba(0, 0, 0, 0.1);
 }
 
-/* ===== Projects page ===== */
+/* ===== All Projects section ===== */
 #all-projects-section {
     margin: 16px auto 0;
-}
-
-.back-link {
-    display: inline-block;
-    color: var(--muted);
-    font-size: 15px;
-    text-decoration: none;
-    padding: 6px 8px 6px 0; /* bigger tap target without shifting the text */
-}
-
-.back-link i {
-    font-size: 11px;
-    margin-right: 2px;
-}
-
-@media (hover: hover) {
-    .back-link:hover {
-        color: var(--text);
-    }
+    scroll-margin-top: 24px; /* breathing room above the heading when scrolled to */
 }
 
 .filter-btn {
