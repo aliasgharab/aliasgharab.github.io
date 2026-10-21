@@ -44,14 +44,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Homepage: featured cards
-    const projectList = document.getElementById('project-list');
-    if (projectList) {
-        PROJECTS.slice(0, FEATURED_COUNT).forEach(function(project) {
-            projectList.appendChild(renderProjectCard(project));
-        });
-    }
-
     // Homepage: turn marquee tags into filter links, but only for skills that
     // some project actually uses — otherwise the click would land on an empty page
     document.querySelectorAll('.skills-track .skill-tag').forEach(function(tag) {
@@ -68,10 +60,10 @@ document.addEventListener('DOMContentLoaded', function() {
         tag.replaceWith(link);
     });
 
-    // All Projects section: full list with skill filter
+    // Projects section: full list with skill filter
     const allProjects = document.getElementById('all-projects');
     if (allProjects) {
-        const section = document.getElementById('all-projects-section');
+        const section = document.getElementById('projects');
         const filterBtn = document.getElementById('filter-toggle');
         const filterLabel = document.getElementById('filter-label');
         const filterMenu = document.getElementById('filter-menu');
@@ -106,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function setSkill(skill) {
-            const url = skill ? skillFilterUrl(skill) : window.location.pathname + '#all-projects-section';
+            const url = skill ? skillFilterUrl(skill) : window.location.pathname + '#projects';
             history.pushState(null, '', url);
             filterMenu.hidden = true;
             filterBtn.setAttribute('aria-expanded', 'false');
@@ -140,7 +132,7 @@ document.addEventListener('DOMContentLoaded', function() {
             setSkill(null);
         });
 
-        // Any skill tag link (marquee, featured cards, full list) filters in
+        // Any skill tag link (marquee or project cards) filters in
         // place and glides down to the list instead of reloading the page
         document.addEventListener('click', function(e) {
             const tag = e.target.closest('a.skill-tag');

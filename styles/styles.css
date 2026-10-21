@@ -30,7 +30,7 @@ body.dark-mode {
 html {
     -webkit-text-size-adjust: 100%; /* stop iOS inflating text size in landscape */
     text-size-adjust: 100%;
-    scroll-behavior: smooth; /* "See all" glides down to the All Projects section */
+    scroll-behavior: smooth; /* skill tags glide down to the Projects section */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -90,7 +90,7 @@ body {
     animation: fadeIn 1.5s forwards;
 }
 
-#intro, #education, #current-gig, #skills, #projects, #github-activity, #all-projects-section {
+#intro, #education, #current-gig, #skills, #projects, #github-activity {
     width: 100%;
     max-width: 500px;  /* This creates a centered column */
     text-align: left;  /* This left-aligns the text inside */
@@ -353,6 +353,7 @@ a.skill-tag, button.skill-tag {
 /* ===== Projects ===== */
 #projects {
     margin: 16px auto 0;
+    scroll-margin-top: 24px; /* breathing room above the heading when scrolled to */
 }
 
 .section-header-row {
@@ -360,24 +361,6 @@ a.skill-tag, button.skill-tag {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-}
-
-.see-all {
-    color: var(--muted);
-    font-size: 15px;
-    text-decoration: none;
-    padding: 6px 0 6px 8px; /* bigger tap target without shifting the text */
-}
-
-.see-all i {
-    font-size: 11px;
-    margin-left: 2px;
-}
-
-@media (hover: hover) {
-    .see-all:hover {
-        color: var(--text);
-    }
 }
 
 .project-container {
@@ -452,12 +435,7 @@ a.skill-tag, button.skill-tag {
     border: 0.5px solid rgba(0, 0, 0, 0.1);
 }
 
-/* ===== All Projects section ===== */
-#all-projects-section {
-    margin: 16px auto 0;
-    scroll-margin-top: 24px; /* breathing room above the heading when scrolled to */
-}
-
+/* ===== Project filter ===== */
 .filter-btn {
     min-height: 32px;
     color: var(--muted);

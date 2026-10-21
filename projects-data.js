@@ -1,11 +1,8 @@
-// Single source of truth for projects — rendered twice on the homepage: the
-// first FEATURED_COUNT entries up top, and all of them in the filterable
-// "All Projects" section at the bottom.
+// Single source of truth for projects — rendered in the homepage's
+// Projects section, filterable by skill.
 // Skill names should match the spelling in the homepage skills marquee so the
 // marquee tags link to a filtered view; tags not in the marquee still work as
-// filters in the All Projects section.
-const FEATURED_COUNT = 3;
-
+// filters in the Projects section.
 // These three repos aren't public yet, so the links fall back to the
 // GitHub profile for now — swap each url for the real repo URL once pushed.
 const PROJECTS = [
@@ -30,7 +27,7 @@ const PROJECTS = [
 ];
 
 function skillFilterUrl(skill) {
-    return '?skill=' + encodeURIComponent(skill) + '#all-projects-section';
+    return '?skill=' + encodeURIComponent(skill) + '#projects';
 }
 
 // Builds one project card. The title link is "stretched" over the whole card
