@@ -3,6 +3,8 @@
 // Skill names should match the spelling in the homepage skills marquee so the
 // marquee tags link to a filtered view; tags not in the marquee still work as
 // filters in the Projects section.
+// Keep each project to at most 3 skills — the ones that best fit embedded /
+// systems roles.
 // These repos aren't public yet, so the links fall back to the GitHub
 // profile for now — swap each url for the real repo URL once pushed.
 // Projects without a url (no repo yet) show their status instead of a
@@ -13,7 +15,7 @@ const PROJECTS = [
         status: 'In progress',
         desc: 'Quadcopter flight controller built from scratch.',
         img: 'images/projects/flight-controller.png',
-        skills: ['C/C++', 'ESP32', 'FreeRTOS', 'PID'],
+        skills: ['ESP32', 'FreeRTOS', 'I2C'],
     },
     {
         title: 'Reaction Time Tester',
@@ -25,23 +27,23 @@ const PROJECTS = [
     {
         title: 'Kernel Simulator',
         url: 'https://github.com/aliasgharab',
-        desc: 'Simulates interrupts and context switching.',
+        desc: 'Simulates interrupts, fork/exec and CPU scheduling.',
         img: 'images/projects/kernel-simulator.png',
-        skills: ['C/C++', 'Linux', 'Operating Systems'],
+        skills: ['C/C++', 'Operating Systems', 'Interrupts'],
     },
     {
-        title: '16-bit Microprocessor',
+        title: '32-bit Microprocessor',
         url: 'https://github.com/aliasgharab',
-        desc: '16-bit CPU designed in Logisim.',
+        desc: 'Microprogrammed CPU: datapath, ALU and control FSM.',
         img: 'images/projects/microprocessor.png',
-        skills: ['Assembly', 'Logisim', 'Computer Architecture'],
+        skills: ['Computer Architecture', 'Assembly', 'Logisim'],
     },
     {
         title: 'Facebook Shell',
         url: 'https://github.com/aliasgharab',
-        desc: 'Command-line shell with unit tests.',
+        desc: 'Text-based social network built on linked lists.',
         img: 'images/projects/facebook-shell.png',
-        skills: ['C/C++', 'Unit Testing'],
+        skills: ['C/C++', 'Linked Lists', 'Memory Management'],
     },
 ];
 
