@@ -5,45 +5,36 @@
 // filters in the Projects section.
 // Keep each project to at most 3 skills — the ones that best fit embedded /
 // systems roles.
-// These repos aren't public yet, so the links fall back to the GitHub
-// profile for now — swap each url for the real repo URL once pushed.
-// Projects without a url (no repo yet) show their status instead of a
+// Projects without a url (no public repo) show their status instead of a
 // GitHub link, and the card isn't clickable.
 const PROJECTS = [
     {
         title: 'ESP32 Flight Controller',
-        status: 'In progress',
+        url: 'https://github.com/aliasgharab/esp32-flight-controller',
         desc: 'Quadcopter flight controller built from scratch.',
         img: 'images/projects/flight-controller.png',
         skills: ['ESP32', 'FreeRTOS', 'I2C'],
     },
     {
         title: 'Reaction Time Tester',
-        status: 'In progress',
+        url: 'https://github.com/aliasgharab/reaction-time-tester',
         desc: 'LED ring reaction game with joystick and LCD.',
         img: 'images/projects/reaction-tester.png',
         skills: ['C/C++', 'ESP32', 'FreeRTOS'],
     },
     {
-        title: 'Kernel Simulator',
-        url: 'https://github.com/aliasgharab',
-        desc: 'Simulates interrupts, fork/exec and CPU scheduling.',
-        img: 'images/projects/kernel-simulator.png',
-        skills: ['C/C++', 'Operating Systems', 'Interrupts'],
+        title: 'lf-qnx',
+        url: 'https://github.com/aliasgharab/lf-qnx',
+        desc: 'Lingua Franca runtime ported to QNX 8.0, with measured deadlines.',
+        img: 'images/projects/lf-qnx.png',
+        skills: ['C/C++', 'Operating Systems', 'Linux'],
     },
     {
-        title: '32-bit Microprocessor',
-        url: 'https://github.com/aliasgharab',
-        desc: 'Microprogrammed CPU: datapath, ALU and control FSM.',
-        img: 'images/projects/microprocessor.png',
-        skills: ['Computer Architecture', 'Assembly', 'Logisim'],
-    },
-    {
-        title: 'Facebook Shell',
-        url: 'https://github.com/aliasgharab',
-        desc: 'Text-based social network built on linked lists.',
-        img: 'images/projects/facebook-shell.png',
-        skills: ['C/C++', 'Linked Lists', 'Memory Management'],
+        title: 'EMG Wheelchair',
+        status: 'Group project · SYSC 3010',
+        desc: 'EMG-controlled wheelchair with an ultrasonic collision-safety layer.',
+        img: 'images/projects/emg-wheelchair.png',
+        skills: ['Python'],
     },
 ];
 
