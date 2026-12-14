@@ -31,7 +31,7 @@ const PROJECTS = [
     },
     {
         title: 'EMG Wheelchair',
-        status: 'Group project · SYSC 3010',
+        url: 'https://github.com/SYSC3010W26/team-project-repo-l3-g5',
         desc: 'EMG-controlled wheelchair with an ultrasonic collision-safety layer.',
         img: 'images/projects/emg-wheelchair.png',
         skills: ['Python'],
