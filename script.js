@@ -31,7 +31,6 @@ const PROJECTS = [
     },
     {
         title: 'EMG-Controlled Wheelchair',
-        status: 'Group project · SYSC 3010',
         desc: 'Multi-Pi EMG wheelchair: muscle-signal driving, ultrasonic safety, live dashboard.',
         img: 'images/projects/emg-wheelchair.png',
         skills: ['Python', 'Raspberry Pi', 'MQTT'],
@@ -79,7 +78,7 @@ function renderProjectCard(project, headingLevel) {
         icon.setAttribute('aria-hidden', 'true');
         github.append(icon, ' GitHub');
     } else {
-        github.textContent = project.status;
+        github.textContent = project.status || '';
     }
 
     const tags = document.createElement('div');
