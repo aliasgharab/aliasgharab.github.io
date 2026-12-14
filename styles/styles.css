@@ -108,7 +108,7 @@ body {
 
 /* ===== Intro ===== */
 #intro-name {
-    font-size: 33px;
+    font-size: 27px;
     font-weight: 500;
     margin: 0;
 }
@@ -531,7 +531,7 @@ body.dark-mode .github-chart {
     }
 
     #intro-name {
-        font-size: 28px;
+        font-size: 22px;
     }
 
     .header {
