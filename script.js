@@ -9,6 +9,13 @@
 // GitHub link, and the card isn't clickable.
 const PROJECTS = [
     {
+        title: 'lf-qnx',
+        url: 'https://github.com/aliasgharab/lf-qnx',
+        desc: 'Lingua Franca runtime ported to QNX 8.0, with measured deadlines.',
+        img: 'images/projects/lf-qnx.png',
+        skills: ['C/C++', 'Operating Systems', 'Linux'],
+    },
+    {
         title: 'ESP32 Flight Controller',
         url: 'https://github.com/aliasgharab/esp32-flight-controller',
         desc: 'Quadcopter flight controller built from scratch.',
@@ -21,13 +28,6 @@ const PROJECTS = [
         desc: 'LED ring reaction game with joystick and LCD.',
         img: 'images/projects/reaction-tester.png',
         skills: ['C/C++', 'ESP32', 'FreeRTOS'],
-    },
-    {
-        title: 'lf-qnx',
-        url: 'https://github.com/aliasgharab/lf-qnx',
-        desc: 'Lingua Franca runtime ported to QNX 8.0, with measured deadlines.',
-        img: 'images/projects/lf-qnx.png',
-        skills: ['C/C++', 'Operating Systems', 'Linux'],
     },
     {
         title: 'EMG-Controlled Wheelchair',
@@ -77,8 +77,8 @@ function renderProjectCard(project, headingLevel) {
         icon.className = 'fa-brands fa-github';
         icon.setAttribute('aria-hidden', 'true');
         github.append(icon, ' GitHub');
-    } else {
-        github.textContent = project.status || '';
+    } else if (project.status) {
+        github.textContent = project.status;
     }
 
     const tags = document.createElement('div');
@@ -91,7 +91,7 @@ function renderProjectCard(project, headingLevel) {
         tags.appendChild(tag);
     });
 
-    info.append(title, desc, github, tags);
+    info.append(title, desc, ...((project.url || project.status) ? [github] : []), tags);
 
     const img = document.createElement('img');
     img.className = 'project-img';
