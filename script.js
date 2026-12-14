@@ -30,11 +30,11 @@ const PROJECTS = [
         skills: ['C/C++', 'Operating Systems', 'Linux'],
     },
     {
-        title: 'EMG Wheelchair',
-        url: 'https://github.com/SYSC3010W26/team-project-repo-l3-g5',
-        desc: 'EMG-controlled wheelchair with an ultrasonic collision-safety layer.',
+        title: 'EMG-Controlled Wheelchair',
+        status: 'Group project · SYSC 3010',
+        desc: 'Multi-Pi EMG wheelchair: muscle-signal driving, ultrasonic safety, live dashboard.',
         img: 'images/projects/emg-wheelchair.png',
-        skills: ['Python'],
+        skills: ['Python', 'Raspberry Pi', 'MQTT'],
     },
 ];
 
@@ -254,5 +254,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
         window.addEventListener('popstate', render);
         render();
+
+        // Subtle pop-in for sections/cards as they scroll into view
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+            const revealEls = document.querySelectorAll('section[id], .project-container');
+            revealEls.forEach(function(el) { el.classList.add('reveal'); });
+            const revealIO = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        revealIO.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealEls.forEach(function(el) { revealIO.observe(el); });
+        }
     }
 });

@@ -520,6 +520,56 @@ body.dark-mode .github-chart {
     filter: invert(1);
 }
 
+/* Subtle pop-in on scroll + gentle hover lift, kept minimal to match the site */
+.project-container {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.45s ease;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.2s ease;
+}
+
+.reveal.in-view {
+    opacity: 1;
+    transform: none;
+}
+
+.project-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.experience-section {
+    transition: transform 0.2s ease;
+}
+
+.experience-section:hover {
+    transform: translateX(2px);
+}
+
+.skill-tag {
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.skill-tag:hover {
+    transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .project-container:hover, .experience-section:hover, .skill-tag:hover {
+        transform: none;
+    }
+}
+
 /* ===== Small phones (iPhone SE, smaller Android widths, ~375px and below) =====
    The fluid/flex layout already scales without breakpoints, but headline text
    and the project/experience icons are sized for larger screens by default —
