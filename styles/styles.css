@@ -508,8 +508,8 @@ a.skill-tag, button.skill-tag {
     display: block;
     /* Full year, not cropped to a custom range — that's the standard,
        recognizable GitHub contribution-graph format most portfolios use. */
-    width: 115%;
-    margin-left: -7.5%;
+    width: 100%;
+    margin-left: 0;
     height: auto;
     /* the chart SVG is pure greyscale (#EEEEEE/#767676/#292929), so a flat
        invert flips it straight into dark-mode-appropriate greys with no color cast */
